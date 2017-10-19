@@ -5,7 +5,7 @@
 * ### Datetime
 * ### Drawing
 * ### Error
-* ### Int Extension
+* ### [Int Extension](https://github.com/Kelmatou/iOSTools/wiki/Int-Extension)
 * ### iPhoneCache
 * ### Logs
 * ### MachineLearning
