@@ -12,4 +12,4 @@
 * ### Network
 * ### Photo
 * ### Reflexivity
-* ### String Extension
+* ### [String Extension](https://github.com/Kelmatou/iOSTools/wiki/String-Extension)
