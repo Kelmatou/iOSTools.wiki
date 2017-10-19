@@ -5,7 +5,7 @@
 * `func toBinary() -> String`
 * `func toBase(_ base: Int) -> String`
 
-### Static
+### Statics
 
 * `func toHexadecimal(_ value: Int) -> String`
 * `func toBinary(_ value: Int) -> String`
@@ -17,7 +17,7 @@
 
 ***
 
-### Definition
+### Definitions
 
 * `func isBetween(min: Int?, max: Int?) -> Bool`: Indicates if an Int is in range [**min**, **max**]. If **min** is nil, then it is considered to be -infinite. If **max** is nil, then it is considered to be +infinite.
 
