@@ -4,7 +4,7 @@
 
 * ### Datetime
 * ### Drawing
-* ### Error
+* ### [Error](https://github.com/Kelmatou/iOSTools/wiki/Error)
 * ### [Int Extension](https://github.com/Kelmatou/iOSTools/wiki/Int-Extension)
 * ### iPhoneCache
 * ### Logs
