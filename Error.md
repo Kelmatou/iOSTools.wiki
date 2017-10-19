@@ -20,6 +20,8 @@
 
 ***
 
+### Definitions 
+
 * `var internalError: GenericErrorStruct`: Contains 4 Strings that will provide description, reason, help and recovery suggestion.
 
 * `init(_ msg: String)`: Creates a GenericError object with **msg** value for **errorDescription** and **failureReason**. **recoverySuggestion** will have "No recovery available" value and **helpAnchor** will have "No help available".
