@@ -108,7 +108,7 @@
 
 * `func intervalFrom1970() -> Double?`: Get the number of seconds from 1st of January 1970 00:00:00 to current Datetime.
 
-* `func toString(format: String = "yyyy/MM/dd hh:mm:ss") -> String`: Generate a String with **format**. Following symbols will be replaced by their corresping value:
+* `func toString(format: String = "yyyy/MM/dd hh:mm:ss") -> String`: Generate a String with **format**. Following symbols will be replaced by their corresponding value:
    * "yyyy" = year
    * "yy"   = last 2 digits of year
    * "MM"   = month
