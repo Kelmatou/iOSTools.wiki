@@ -20,7 +20,7 @@
    - _Make requests or detect internet availability in one line._
 * ### Photo
    - _Get a camera view or photo library access._
-* ### Reflexivity
+* ### [Reflexivity](https://github.com/Kelmatou/iOSTools/wiki/Reflexivity)
    - _Get advanced details on any variable at runtime such as type or memory address._
 * ### [String Extension](https://github.com/Kelmatou/iOSTools/wiki/String-Extension)
    - _Manipulate Strings like in many languages with length, substring..._
