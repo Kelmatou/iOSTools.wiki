@@ -16,7 +16,7 @@
    - _A standard and elegant way to print informations when application is running._
 * ### [MachineLearning](https://github.com/Kelmatou/iOSTools/wiki/MachineLearning)
    - _Detect places, objects or custom objects on an image._
-* ### Network
+* ### [Network](https://github.com/Kelmatou/iOSTools/wiki/Network)
    - _Make requests or detect internet availability in one line._
 * ### Photo
    - _Get a camera view or photo library access._
