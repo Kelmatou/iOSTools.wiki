@@ -18,7 +18,7 @@
    - _Detect places, objects or custom objects on an image._
 * ### [Network](https://github.com/Kelmatou/iOSTools/wiki/Network)
    - _Make requests or detect internet availability in one line._
-* ### Photo
+* ### [Photo](https://github.com/Kelmatou/iOSTools/wiki/Photo)
    - _Get a camera view or photo library access._
 * ### [Reflexivity](https://github.com/Kelmatou/iOSTools/wiki/Reflexivity)
    - _Get advanced details on any variable at runtime such as type or memory address._
