@@ -8,7 +8,7 @@
 * ### [Int Extension](https://github.com/Kelmatou/iOSTools/wiki/Int-Extension)
 * ### iPhoneCache
 * ### [Logs](https://github.com/Kelmatou/iOSTools/wiki/Logs)
-* ### MachineLearning
+* ### [MachineLearning](https://github.com/Kelmatou/iOSTools/wiki/MachineLearning)
 * ### Network
 * ### Photo
 * ### Reflexivity
