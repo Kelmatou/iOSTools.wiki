@@ -16,6 +16,8 @@
 
 ***
 
+### Definitions
+
 * `init(_ model: MLModel)`: Create a ImageVision object with a model. Any further call to `detect(in:maxResult:completion)` will reuse this model.
 
 * `func detect(in image: UIImage, maxResult: Int? = nil, completion: @escaping ([(String, Float)]?, GenericError?) -> Void)`: Start a detection on image using model provided at `init(model:)`. You can specify the maximum number of result found with maxResult. When detection is done, an array of result (String, Float) is returned, containing the label of object recognized and the accuracy of the prediction in percentage. An error can also be returned as a GenericError type. See [GenericError](https://github.com/Kelmatou/iOSTools/wiki/Error)
