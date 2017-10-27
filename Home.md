@@ -10,7 +10,7 @@
    - _A error type providing description, failure reason, recovery suggestion and help._
 * ### [Int Extension](https://github.com/Kelmatou/iOSTools/wiki/Int-Extension)
    - _Add new methods to Int such as random generator, base conversion..._
-* ### iPhoneCache
+* ### [iPhoneCache](https://github.com/Kelmatou/iOSTools/wiki/iPhoneCache)
    - _Provides an easy way to save application's data._
 * ### [Logs](https://github.com/Kelmatou/iOSTools/wiki/Logs)
    - _A standard and elegant way to print informations when application is running._
