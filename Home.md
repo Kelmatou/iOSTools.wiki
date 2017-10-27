@@ -1,4 +1,4 @@
-# Welcome to the iOSTools wiki!
+# Learn how to use the iOSTools framework!
 
 ## Documentation
 
