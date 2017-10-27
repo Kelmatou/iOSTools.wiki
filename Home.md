@@ -4,7 +4,7 @@
 
 * ### [Datetime](https://github.com/Kelmatou/iOSTools/wiki/Datetime)
    - _Provides a very intuitive way to use dates._
-* ### Drawing
+* ### [Drawing](https://github.com/Kelmatou/iOSTools/wiki/Drawing)
    - _Provides many classes to draw pixels, line and other custom UI elements._
 * ### [Error](https://github.com/Kelmatou/iOSTools/wiki/Error)
    - _A error type providing description, failure reason, recovery suggestion and help._
