@@ -11,15 +11,15 @@ protocol CameraDelegate: class {
 }
 ```
 
-### Inits
-
-* `init(frame: CGRect)`
-* `init?(coder aDecoder: NSCoder)`
-
 ### Properties
 
 * `weak var delegate: CameraDelegate?`
 * `var capturePosition: AVCaptureDevice.Position`
+
+### Inits
+
+* `init(frame: CGRect)`
+* `init?(coder aDecoder: NSCoder)`
 
 ### Methods
 
@@ -30,13 +30,13 @@ protocol CameraDelegate: class {
 
 ### Definitions
 
-* `init(frame: CGRect)`: Create CameraView from a frame.
-
-* `init?(coder aDecoder: NSCoder)`: Create CameraView from storyboard.
-
 * `weak var delegate: CameraDelegate?`: Camera delegate, assign it to your class to receive notifications.
 
 * `var capturePosition: AVCaptureDevice.Position`: Camera currently used by CameraView (.front, .back, .unspecified).
+
+* `init(frame: CGRect)`: Create CameraView from a frame.
+
+* `init?(coder aDecoder: NSCoder)`: Create CameraView from storyboard.
 
 * `func capturePhoto()`: Request camera to capture a photo. Photo will be send through `func didFinishCapture(_ cameraView:, image:)` delegate.
 
