@@ -2,6 +2,8 @@
 
 ## Documentation
 
+* ### [AudioPlayer](https://github.com/Kelmatou/iOSTools/wiki/AudioPlayer)
+   - _Manipulate songs through simple commands such as play(), pause()..._
 * ### [Datetime](https://github.com/Kelmatou/iOSTools/wiki/Datetime)
    - _Provides a very intuitive way to use dates._
 * ### [Drawing](https://github.com/Kelmatou/iOSTools/wiki/Drawing)
