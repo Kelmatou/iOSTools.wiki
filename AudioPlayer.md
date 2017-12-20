@@ -6,6 +6,7 @@
 protocol AudioPlayerDelegate: class {
   
   @objc optional func queueUpdated(_ player: AudioPlayer, queue: [String])
+  @objc optional func songLoaded(_ player: AudioPlayer, song: String)
   @objc optional func willStartPlaying(_ player: AudioPlayer, song: String)
   @objc optional func didFinishPlaying(_ player: AudioPlayer, song: String)
   @objc optional func didReachEndOfQueue(_ player: AudioPlayer)
@@ -59,6 +60,34 @@ enum AudioUsage {
 ***
 
 ### Definitions
+
+* `weak var delegate: AudioPlayerDelegate?`: AudioPlayer delegate, assign it to your class to receive notifications.
+
+* `var songQueue: AudioQueue`: a queue that manages songs operations (add, insert, remove...).
+
+* `var autoPlay: Bool`: Indicates whether AudioPlayer should play next song when current one is finished. Default value is true.
+
+* `var audioUsage: AudioUsage`: Indicates how song should be played. If set to AudioUsage.Foreground, songs will be heard even in silent mode. If set to AudioUsage.Background, songs will be heard only if silent mode is disabled. When possible, use it.
+
+* `private(set) var status: PlayerState`: The current status of player. Can indicates if player is playing songs or not.
+
+* `init(withSongs: [String] = [], autoPlay: Bool = true, audioUsage: AudioUsage = .Foreground)`: Create a AudioPlayer object with a list of songs and options such as autoPlay or audioUsage previously described.
+
+* `func play()`: Play currently selected track. If no songs are available in queue, does nothing. If player cannot be created, didStop() will be called. Will set current status to Playing if successful or Stop if something failed.
+
+* `func replay()`: Replay currently selected track. If currently played song was removed, does nothing. If successful, will set status to Playing or Stop if something failed.
+
+* `func stop()`: Will stop audio and set current track to 0. Will also set status to Stop.
+
+* `func pause()`: Will pause audio and set status to Paused.
+
+* `func fastRewind()`: Will set previous track as currently selected. If first song and songQueue.canLoop is false does nothing. Note that it does not change status so if song was being played, newly selected song will be automatically played.
+
+* `func fastFoward()`: Will set next track as currently selected. If last song and songQueue.canLoop is false does nothing. Note that it does not change status so if song was being played, newly selected song will be automatically played.
+
+* `func setVolume(_ volume: Float)`: Set player's volume. **volume** can go from 0 to 1 (if argument is greater than 1, will be treated as 1). It represents the coefficient of user's device volume.
+
+* `func setCurrentTime(_ time: TimeInterval)`: set current time in song.
 
 ***
 
