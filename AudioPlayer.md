@@ -26,6 +26,11 @@ enum PlayerState {
     case Paused  // Audio is stoped but player is ready to play()
     case Stoped  // Audio is stoped, player may be ready or not. Must call prepareCurrentSong()
   }
+
+enum AudioUsage {
+    case Foreground // Audio will be heard even in silent mode
+    case Background // Audio will be heard only if silent mode is disabled. When possible, use it!
+  }
 ```
 
 ### Properties
@@ -33,11 +38,12 @@ enum PlayerState {
 * `weak var delegate: AudioPlayerDelegate?`
 * `var songQueue: AudioQueue`
 * `var autoPlay: Bool`
+* `var audioUsage: AudioUsage`
 * `private(set) var status: PlayerState`
 
 ### Inits
 
-* `init(withSongs: [String] = [], autoPlay: Bool = true)`
+* `init(withSongs: [String] = [], autoPlay: Bool = true, audioUsage: AudioUsage = .Foreground)`
 
 ### Methods
 
@@ -48,6 +54,7 @@ enum PlayerState {
 * `func fastRewind()`
 * `func fastFoward()`
 * `func setVolume(_ volume: Float)`
+* `func setCurrentTime(_ time: TimeInterval)`
 
 ***
 
@@ -78,23 +85,28 @@ enum IndexMove {
 
 ### Properties
 
-* `private(set) var songQueue: [AudioSong]`
+* `private(set) var songs: [AudioSong]`
 * `private(set) var currentSong: Int`
 * `var canLoop: Bool`
 
 ### Inits
 
 * `init(songs: [String] = [])`
+* `init(audioSongs: [AudioSong])`
 
 ### Methods
 
 * `func getCurrentSongName() -> String?`
+* `func getCurrentSongFile() -> String?`
 * `func getCurrentSongURL() -> URL?`
 * `@discardableResult func setCurrentSong(_ move: IndexMove, allowLoop: Bool? = nil) -> Bool`
 * `func setCurrentSong(at index: Int)`
 * `func append(_ song: String)`
+* `func append(_ song: AudioSong)`
 * `func append(_ songs: [String])`
+* `func append(_ songs: [AudioSong])`
 * `func insert(_ song: String, at index: Int)`
+* `func insert(_ song: AudioSong, at index: Int)`
 * `func removeAll()`
 * `func remove(at index: Int)`
 * `func remove(named: String, firstOnly: Bool = false)`
@@ -103,7 +115,6 @@ enum IndexMove {
 * `func currentIsFirstSong() -> Bool`
 * `func currentIsLastSong() -> Bool`
 * `func isEmpty() -> Bool`
-* `func clean()`
 
 ***
 
@@ -116,16 +127,39 @@ enum IndexMove {
 ### Properties
 
 * `var name: String`
-* `var removed: Bool`
+* `var filename: String`
 
 ### Inits
 
-* `init(_ name: String)`
-
-### Statics
-
-* `func toStringArray(_ songs: [AudioSong]) -> [String]`
+* `init(_ filename: String, named: String? = nil)`
 
 ***
 
 ### Definitions
+
+* `var name: String`: The name of the song.
+
+* `var filename: String`: The file containing audio song.
+
+* `init(_ filename: String, named: String? = nil)`: Create a new AudioSong object from a **filename**. Parameter **named** will specified song's name. If not specified, iOSTools will try to get last component from file's path. If it failed, song's name will be the same as **filename**.
+
+***
+
+## AudioTrack
+
+### Properties
+
+* `private(set) var name: String`
+* `private(set) var filename: String`
+
+***
+
+### Definitions
+
+* `private(set) var name: String`: The name of the track.
+
+* `private(set) var filename: String`: The file containing audio track.
+
+### Note
+
+AudioTrack objects internally contain a 'removed' field. If this boolean is set to 'true', it'll never be played by an AudioPlayer.
