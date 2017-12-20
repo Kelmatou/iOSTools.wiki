@@ -149,6 +149,54 @@ enum IndexMove {
 
 ### Definitions
 
+* `private(set) var songs: [AudioSong]`: the list of songs currently present in queue.
+
+* `private(set) var currentSong: Int`: the index of current song in queue.
+
+* `var canLoop: Bool`: a value indicating if queue should be treated as circular. Default value is false.
+
+* `init(songs: [String] = [])`: Initialize queue with songs file's name.
+
+* `init(audioSongs: [AudioSong]): Initialize queue with songs.
+
+* `func getCurrentSongName() -> String?`: get the name of currently selected song in queue.
+
+* `func getCurrentSongFile() -> String?`: get file's name of currently selected song in queue.
+
+* `func getCurrentSongURL() -> URL?`: get the path of currently selected song in queue. If current song is removed or file cannot be found jump to next song (Updating currentSong).
+
+* `@discardableResult func setCurrentSong(_ move: IndexMove, allowLoop: Bool? = nil) -> Bool`: attempts to move currentSong. If **move** is impossible, does nothing. return true if currentSong's value changed.
+
+* `func setCurrentSong(at index: Int)`: set song at **index** as the currentSong. If index is out of range does nothing.
+
+* `func append(_ song: String)`: add a song at the end of the queue. **song** represents the file name.
+
+* `func append(_ song: AudioSong)`: add a song at the end of the queue.
+
+* `func append(_ songs: [String])`: add songs at the end of the queue. **songs** represents a list of files.
+
+* `func append(_ songs: [AudioSong])`: add songs at the end of the queue.
+
+* `func insert(_ song: String, at index: Int)`: insert a song at **index**. **song** represents a file name. If **index** is lower than 0, insert song at the first place. if **index** is greater than the last position, has the same behavior as append(song:).
+
+* `func insert(_ song: AudioSong, at index: Int)`: insert a song at **index**. If **index** is lower than 0, insert song at the first place. if **index** is greater than the last position, has the same behavior as append(song:).
+
+* `func removeAll()`: remove all songs in queue.
+
+* `func remove(at index: Int)`: remove song at a specified **index**. If **index** is out of range, does nothing.
+
+* `func remove(named: String, firstOnly: Bool = false)`: remove songs that have the same name as **named**. Parameter **firstOnly** specify if function should only remove the first match or continue search. Its default value is false.
+
+* `func moveSong(at src: Int, to dst: Int)`: move song at **src** index to **dst** index. Also update currentSong's value if song at **src** index is currently selected so that it remains selected.
+
+* `func shuffle()`: randomly re-order songs in queue. Update currentSong's value so that currently selected song remains selected.
+
+* `func currentIsFirstSong() -> Bool`: Determines if currently selected song is first in songQueue.
+
+* `func currentIsLastSong() -> Bool`: Determines if currently selected song is last in songQueue.
+
+* `func isEmpty() -> Bool`: Determines if queue is empty or not.
+
 ***
 
 ## AudioSong
